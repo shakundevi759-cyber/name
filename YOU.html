@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Surprise ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg,#071b16,#102e26,#330d19);
+    color: white;
+    font-family: Georgia,serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1 {
+    color: #ffd889;
+    font-size: 35px;
+    text-shadow: 0 0 15px gold;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+button {
+    padding: 14px 30px;
+    margin: 12px;
+    border: none;
+    border-radius: 30px;
+    background: #b51f36;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.tree {
+    font-size: 100px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {filter:drop-shadow(0 0 5px gold);}
+    to {filter:drop-shadow(0 0 25px gold);}
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+}
+
+.message {
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {transform:translateY(110vh);}
+}
+
+#second,#third,#videoPage {
+    display: none;
+}
+
+video {
+    width: 90%;
+    max-width: 650px;
+    border-radius: 18px;
+    margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<div class="page" id="first">
+
+    <div class="tree">🎄</div>
+
+    <h1>Merry Christmas ❤️</h1>
+
+    <p>Hey You! ✨</p>
+
+    <p>
+    I have a little Christmas surprise for you.
+    Are you ready?
+    </p>
+
+    <button onclick="openGift()">
+    Open Your Surprise 🎁
+    </button>
+
+</div>
+
+<!-- SECOND PAGE -->
+
+<div class="page" id="second">
+
+    <h1>A Little Gift For You Arushi ❤️</h1>
+
+    <p>Something special is waiting inside!</p>
+
+    <div class="gift" onclick="showMessage()">🎁</div>
+
+    <button onclick="showMessage()">
+    Open The Gift ✨
+    </button>
+
+</div>
+
+<!-- THIRD PAGE -->
+
+<div class="page" id="third">
+
+    <h1>Merry Christmas! 🎄</h1>
+
+    <div class="message">
+
+        <h2>For My LOVE❤️</h2>
+
+        <p>
+        I don't know how to explain it perfectly,
+        but you are someone who makes ordinary
+        moments feel a little more special.
+        </p>
+
+        <p>
+        I hope your Christmas is filled with
+        happiness, beautiful memories and smiles.
+        </p>
+
+        <p>
+        Maybe this little surprise can make
+        you smile today. 😊
+        </p>
+             
+          <p>
+           Thanks to come in my Life 😘
+           </p>
+
+        <h2 style="color:#ffd889">
+        Stay Happy Always Arushi ❤️
+        </h2>
+
+    </div>
+
+    <h2>One Little Question... 👀</h2>
+
+    <p>Did you like my Christmas surprise?</p>
+
+    <button onclick="playVideo('yes')">YES ❤️</button>
+
+    <button onclick="playVideo('no')">NO 🙈</button>
+
+</div>
+
+<!-- VIDEO PAGE -->
+
+<div class="page" id="videoPage">
+
+    <h1 id="videoTitle">Your Surprise ❤️</h1>
+
+    <video id="myVideo" controls playsinline preload="metadata">
+        <source id="videoSource" src="" type="video/mp4">
+        Your browser does not support this video.
+    </video>
+
+    <p id="videoMessage"></p>
+
+    <button onclick="backHome()">
+    Back to Christmas 🎄
+    </button>
+
+</div>
+
+<script>
+
+// FIRST PAGE
+
+function openGift() {
+
+    document.getElementById("first").style.display = "none";
+
+    document.getElementById("second").style.display = "flex";
+
+}
+
+
+// SECOND PAGE
+
+function showMessage() {
+
+    document.getElementById("second").style.display = "none";
+
+    document.getElementById("third").style.display = "flex";
+
+}
+
+
+// YES AND NO VIDEO FUNCTION
+
+function playVideo(choice) {
+
+    let video = document.getElementById("myVideo");
+
+    let source = document.getElementById("videoSource");
+
+    let title = document.getElementById("videoTitle");
+
+    let message = document.getElementById("videoMessage");
+
+
+    // YES VIDEO
+
+    if (choice === "yes") {
+
+        title.innerHTML = "You Chose YES! ❤️";
+
+        message.innerHTML =
+        "You made this Christmas more special! 🎄";
+
+        source.src = "Cat Kissing Camera with Cello Music_480p.mp4";
+
+    }
+
+    // NO VIDEO
+
+    else if (choice === "no") {
+
+        title.innerHTML = "You Chose NO! 🙈";
+
+        message.innerHTML =
+        "Haha! Here's a little surprise for you! 😂";
+
+        source.src = "Sad cat crying meme Green Screen_1080p.mp4";
+
+    }
+
+
+    // SHOW VIDEO PAGE
+
+    document.getElementById("third").style.display = "none";
+
+    document.getElementById("videoPage").style.display = "flex";
+
+
+    // LOAD AND PLAY VIDEO
+
+    video.pause();
+
+    video.src = source.src;
+
+    video.load();
+
+    video.play().catch(function(error) {
+
+        message.innerHTML +=
+        " Please press the Play button to watch your video. ▶️";
+
+        console.log("Video error:", error);
+
+    });
+
+}
+
+
+// BACK TO HOME
+
+function backHome() {
+
+    let video = document.getElementById("myVideo");
+
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
+
+    document.getElementById("videoPage").style.display = "none";
+
+    document.getElementById("first").style.display = "flex";
+
+}
+
+
+// SNOW ANIMATION
+
+for (let i = 0; i < 50; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.animationDuration =
+    (3 + Math.random() * 7) + "s";
+
+    snow.style.animationDelay =
+    Math.random() * 5 + "s";
+
+    snow.style.fontSize =
+    (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>
